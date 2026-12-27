@@ -148,12 +148,33 @@ If the workflow fails:
 5. Verify repository permissions.
 6. Correct the issue and rerun the workflow.
 
-## Current Status
+## Project Status
 
-The CI/CD workflow has been configured locally.
+**Status: Completed and Tested**
 
-GitHub Actions execution and GHCR publishing
-still need to be verified.
+The GitHub Actions CI/CD pipeline successfully:
+
+- Built the Docker image automatically.
+- Started and tested the Nginx container.
+- Authenticated to GitHub Container Registry.
+- Published the Docker image to GHCR.
+- Downloaded the published image to Ubuntu WSL2.
+- Ran the published image successfully.
+- Verified the website using curl.
+
+## Published Docker Image
+
+ghcr.io/aniruddhasalvi/github-actions-docker-cicd:latest
+
+## Troubleshooting Experience
+
+The initial workflow failed during GHCR authentication
+because the password input was misspelled.
+
+The issue was resolved by correcting the YAML field
+and pushing the updated workflow to GitHub.
+
+The second workflow execution completed successfully.
 
 ## Key Learnings
 
