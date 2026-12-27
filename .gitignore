@@ -1,0 +1,20 @@
+# Environment files and secrets
+.env
+.env.*
+
+# Temporary and log files
+*.tmp
+*.log
+*.bak
+
+# Editor backup files
+*~
+*.swp
+*.swo
+
+# Local VS Code settings
+.vscode/
+
+# Python cache files
+__pycache__/
+*.pyc

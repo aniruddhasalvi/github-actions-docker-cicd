@@ -1,0 +1,39 @@
+name: Docker CI/CD Pipeline
+permissions:
+  contents: read
+  packages: write
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t cicd-web:test .
+      - name: Test DOcker container
+        run: |
+          docker run -d --name cicd-test -p 8080:80 cicd-web:test
+          sleep 5
+          curl --fail http://localhost:8080
+          docker stop cicd-test
+          docker rm cicd-test
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          passowrd: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tag and push Docker image
+        run: |
+          IMAGE_NAME="ghcr.io/${GITHUB_REPOSITORY,,}:latest"
+          docker tag cicd-web:test "$IMAGE_NAME"
+          docker push "$IMAGE_NAME"
